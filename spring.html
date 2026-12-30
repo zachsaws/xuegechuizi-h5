@@ -1,0 +1,83 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><title>学个锤子 · 弹簧锤</title>
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}body{background:#20201e;margin:0;display:grid;place-items:center;overscroll-behavior:none;font-family:Arial,"PingFang SC",sans-serif;color:#181815}main{position:relative;background:radial-gradient(ellipse at 50% 43%,#fffdf5,#edeadf);width:min(100vw,59dvh,530px);height:100vh;height:100dvh;container-type:size;overflow:hidden;touch-action:none;-webkit-touch-callout:none}
+header,footer{position:absolute;width:90%;left:5%;display:flex;justify-content:space-between;align-items:center;z-index:5}header{top:max(env(safe-area-inset-top),2.6%)}footer{bottom:max(3%,env(safe-area-inset-bottom));font:bold 3.4cqw monospace}h1{font-size:10cqw;margin:0;letter-spacing:-.07em;font-weight:1000;-webkit-text-stroke:.04em}button{background:#201f1b;color:#fff;padding:2.5cqw 4cqw;font-weight:bold;border:0;border-radius:50px;touch-action:manipulation}button.on{color:#deff00}
+#machine{position:absolute;top:13%;height:71%;left:5%;width:90%;border-radius:10cqw;background:linear-gradient(100deg,#e0ded2,#faf8ee 50%,#e7e4d9);box-shadow:inset 0 2px 7px #40331859,0 2px 1px #fff;cursor:grab;touch-action:none}#machine *{pointer-events:none}#machine:active{cursor:grabbing}
+#shaft{position:absolute;left:46%;top:2%;height:65%;width:8%;background:linear-gradient(90deg,#50504d,#fff 31%,#c5c3b5 60%,#66645c);border-radius:2vw}
+#coil{position:absolute;left:35%;width:30%;top:5%;height:58%;overflow:visible}#cap,#pad{position:absolute;left:24%;width:52%;top:3%;height:6%;background:linear-gradient(#393937,#121210 65%,#343431);border-radius:20px;box-shadow:0 5px 6px #21170144;display:grid;place-items:center}
+#cap:after{content:"";width:55%;height:24%;background:repeating-linear-gradient(115deg,#d4fa00 0 7px,transparent 7px 12px)}
+#pad{top:86%;width:76%;left:12%;height:9%;border-radius:50% / 40%;transform-origin:50% 100%;box-shadow:0 1cqh #191815,0 2cqh 2cqh #20180850}
+#pad:before{position:absolute;content:"";width:100%;height:79%;top:0;background:radial-gradient(ellipse,#54504a,#302f2c);border:1px solid #696860;border-radius:50%}
+#pad:after{position:absolute;content:"";width:82%;height:45%;top:12%;border-radius:50%;border:2px solid #dfff00}
+#pet{position:absolute;width:min(67cqw,34cqh);left:50%;top:89%;overflow:visible;transform-origin:50% 97%;will-change:transform}
+#eyes,#arm,#jaw,#leg,#face{transform-origin:center;transform-box:fill-box}
+#rail{position:absolute;right:5%;bottom:35%;height:35%;display:flex;flex-direction:column-reverse;justify-content:space-between;align-items:end}
+#rail i{width:3.6cqw;height:5px;border-radius:8px;background:#b6b3a7;transition:width .06s}
+#rail .lit{width:5cqw;background:#191917}#rail .lit:last-child{background:#ff5100}
+#lift{position:absolute;left:4%;top:23%;font-weight:bold;font-size:9cqw;color:#aaa696;animation:up 1.4s infinite} @keyframes up{60%{translate:0 -10px;opacity:.5}}
+#tip{text-align:center;position:absolute;top:86.5%;width:100%;font:bold 4.2cqw Arial}mark{background:#dcfa11;padding:4px 10px;display:inline-block;rotate:-2deg}
+#bars{letter-spacing:3px}#ring{position:absolute;left:15%;width:70%;top:84%;height:10%;border:4px solid #a9bb00;border-radius:50%;opacity:0}
+</style><main><header><h1>学个锤子</h1><button id="sound">开启声音</button></header>
+<div id="machine" role="button" tabindex="0" aria-label="上拉锤锤蓄力，松手释放">
+<div id="shaft"></div>
+<svg id="coil" viewBox="0 0 120 400" preserveAspectRatio="none"><defs><linearGradient id="steel" x2="0" y2="1"><stop stop-color="#222"/><stop offset=".32" stop-color="#9a9995"/><stop offset=".5" stop-color="#faf9f1"/><stop offset=".9" stop-color="#50504e"/><stop offset="1"/></linearGradient></defs></svg>
+<div id="cap"></div><div id="pad"></div><div id="ring"></div><div id="lift">↑</div><div id="rail"><i></i><i></i><i></i><i></i><i></i></div>
+<svg id=pet viewBox="0 0 340 320" xmlns="http://www.w3.org/2000/svg" aria-label="锤锤">
+<defs>
+<linearGradient id=g x2="0.15" y2="1"><stop stop-color="#f6ff75"/><stop offset=".27" stop-color="#daef00"/><stop offset=".69" stop-color="#bfd600"/><stop offset="1" stop-color="#829000"/></linearGradient>
+<radialGradient id=l cx=".35" cy=".21" r=".82"><stop stop-color="#f5ff64"/><stop offset=".48" stop-color="#d8ef00"/><stop offset=".85" stop-color="#adc100"/><stop offset="1" stop-color="#808c00"/></radialGradient>
+<linearGradient id=k><stop stop-color="#181412"/><stop offset=".35" stop-color="#49403a"/><stop offset="1" stop-color="#150e0b"/></linearGradient>
+<radialGradient id=w><stop stop-color="#fffdf5"/><stop offset=".8" stop-color="#f5e9da"/><stop offset="1" stop-color="#cbb6a4"/></radialGradient>
+<radialGradient id=t cy=".8"><stop stop-color="#ff8a38"/><stop offset="1" stop-color="#df370d"/></radialGradient>
+<filter id=s x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#361802" flood-opacity=".35"/></filter>
+</defs>
+<g id=leg><g fill="url(#l)"><rect x="106" y="244" width="57" height="65" rx="27" transform="rotate(-34 135 275)"/><rect x="185" y="248" width="57" height="64" rx="27" transform="rotate(32 211 280)"/></g><ellipse cx="133" cy="285" rx="20" ry="23" fill="#3b3026" transform="rotate(-32 133 285)"/></g>
+<rect x="136" y="150" width="74" height="130" rx="20" fill="url(#k)"/><path d="M137 228h72m-72 21h72" stroke="#15100c" opacity=".65"/>
+<g id=arm stroke="url(#g)" fill="url(#l)" stroke-width="19" stroke-linecap="round"><path d="M144 211Q86 235 64 193M197 211Q255 237 278 192" fill="none"/><g stroke="none" filter="url(#s)"><circle cx="64" cy="193" r="23"/><circle cx="80" cy="196" r="10"/><circle cx="278" cy="192" r="23"/><circle cx="262" cy="195" r="10"/></g></g>
+<g id=face transform="rotate(7 170 110)">
+<rect x="28" y="31" width="284" height="149" rx="50" fill="url(#g)"/>
+<g fill="url(#l)" filter="url(#s)"><rect x="4" y="13" width="73" height="181" rx="34"/><rect x="262" y="13" width="73" height="181" rx="34"/></g>
+<path d="M38 16Q-5 110 37 191M295 14Q348 113 299 192" stroke="#899404" fill="none" opacity=".35"/>
+<g id=jaw><path id=mouth fill="#251511" d="M105 111 Q171 127 232 113 C260 108 228 184 169 181 C106 181 82 104 105 111"/><ellipse cx="175" cy="161" rx="30" ry="12" fill="url(#t)"/><rect x="146" y="119" width="29" height="24" rx="6" fill="url(#w)"/></g>
+<g id=eyes filter="url(#s)"><g fill="url(#w)"><ellipse cx="122" cy="80" rx="47" ry="34"/><ellipse cx="218" cy="80" rx="47" ry="34"/></g><g id=pupils fill="#140d08"><circle cx="142" cy="87" r="13"/><circle cx="198" cy="87" r="13"/></g><path fill="url(#g)" d="M74 70 Q79 28 122 37 Q156 38 171 86 Q115 84 74 70 M170 86 Q184 26 233 39 Q261 44 266 68 Q230 83 170 86"/></g>
+</g></svg>
+</div><div id="tip"><mark>往上拉，松手砸。</mark></div><footer><span id="bars">○○○○○</span><span id="state">弹簧锤　01</span></footer></main>
+<script>
+const [m,pet,eyes,arm,leg,jaw,pad,coil,ring,sound,bars,state]=['machine','pet','eyes','arm','leg','jaw','pad','coil','ring','sound','bars','state'].map(s=>document.getElementById(s))
+const dots=[...document.querySelectorAll('i')],loops=[]
+for(let i=0;i<9;i++){coil.insertAdjacentHTML('beforeend','<path stroke-linecap="round" stroke="#47443c" stroke-width="11" fill="none"/><path stroke="url(#steel)" stroke-linecap="round" stroke-width="14" fill="none"/>');loops.push([...coil.children].slice(-2))}
+let x=0,v=0,target=0,grip=null,gear=0,enabled=false,ac,shock=0,last=0,energy=0,pressed=0,age=1,hitTime=0,pulse=0
+const clamp=n=>Math.max(0,Math.min(1,n))
+function tone(f,end,d,g,type='sine',delay=0){if(!enabled||!ac)return;let o=ac.createOscillator(),a=ac.createGain(),t=ac.currentTime+delay;o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(end,t+d);a.gain.setValueAtTime(.00001,t);a.gain.linearRampToValueAtTime(g,t+.002);a.gain.exponentialRampToValueAtTime(.00001,t+d);o.connect(a).connect(ac.destination);o.start(t);o.stop(t+d)}
+function tick(i,up){tone(up?1450+i*180:1100,410,.026,.095,'triangle');tone(490+i*28,170,.049,.11,'sine',.009);navigator.vibrate?.(7)}
+sound.onclick=()=>{enabled=!enabled;try{if(navigator.audioSession)navigator.audioSession.type=enabled?'playback':'auto'}catch{}if(enabled)try{ac??=new AudioContext();ac.resume()}catch{enabled=false}sound.classList.toggle('on',enabled);sound.textContent=enabled?'声音已开':'开启声音';if(enabled)tick(2,true)}
+function step(n){gear=n;dots.forEach((el,i)=>el.classList.toggle('lit',i<n));bars.textContent='●'.repeat(n)+'○'.repeat(5-n)}
+function grab(id,y){if(grip)return;grip={id,y,start:x};target=x;v=0;shock*=.25;energy=0;pressed=1;step(Math.round(5*x));state.textContent='拉力　'+gear+'/5';if(enabled)ac?.resume()}
+function pull(y){if(!grip)return;let dist=(grip.y-y)/(m.clientHeight*.395);let u=clamp((1.29-Math.sqrt(1.6641-1.16*grip.start))/.58+dist);let z=u*(1.29-.29*u);let n=gear;while(n<5&&z>(n+.59)/5)n++;while(n>0&&z<(n-.59)/5)n--
+if(n!==gear){tick(n,n>gear);pulse=1;step(n);state.textContent=n===5?'松 手 ！':'拉力　'+n+'/5'}
+target=z*.52+n*.096}
+function drop(){if(!grip)return;grip=null;pressed=0;x=Math.max(x,target*.83);v=-.45;energy=x;step(0);if(x>.08)tone(420+430*x,70,.12,.034,'triangle');state.textContent='弹簧锤　01'}
+function knock(speed){let p=clamp(speed/14);if(p<.045)return;shock=p;age=0;let f=1+Math.random()*.055;tone(220*f,48,.24,.35*p);tone(860*f,95,.047,.14*p,'triangle');tone(1750*f,970,.085,.036*p);tone(140,82,.13,.13*p,'sine',.022)
+if(energy>.06){navigator.vibrate?.(Math.round(11+energy*26));state.textContent=energy>.91?'满格暴击！':energy>.5?'咚！':'叩。';energy=0;ring.animate([{opacity:p*.95,transform:'scale(.6)'},{opacity:0,transform:'scale('+(1.2+p*.55)+')'}],260)}}
+m.onpointerdown=e=>{if(grip)return;e.preventDefault();m.setPointerCapture(e.pointerId);grab(e.pointerId,e.clientY)}
+m.onpointermove=e=>{if(grip?.id===e.pointerId)pull(e.clientY)}
+m.onpointerup=e=>{if(grip?.id===e.pointerId){pull(e.clientY);drop()}}
+m.onlostpointercapture=m.onpointercancel=e=>{if(grip?.id===e.pointerId)drop()}
+m.oncontextmenu=m.ondblclick=e=>e.preventDefault()
+m.addEventListener('touchend',e=>e.preventDefault(),{passive:false});window.onblur=drop
+m.onkeydown=e=>{if(e.code==='Space'){e.preventDefault();if(!grip)grab('key',0);pull(-(target+.18)*m.clientHeight*.395)}};m.onkeyup=e=>{if(e.code==='Space')drop()}
+function frame(now){let dt=Math.min(.04,(now-last)/1000);last=now;age+=dt;let h=dt/10
+for(let i=0;i<10;i++){if(grip)v+=((target-x)*12500-177*v)*h;else v+=(-235*x-13-2.2*v)*h;x+=v*h;if(x<=0){x=0;if(!grip&&v<-.42){knock(-v);v=-v*.36}else v=0}if(x>1){x=1;v=Math.min(0,v)}}
+pulse*=Math.exp(-dt*20);shock*=Math.exp(-dt*11)
+let press=shock*Math.cos(age*53),H=m.clientHeight,S=pet.clientWidth,dy=x*.395*H,shiver=gear===5?Math.sin(now*.09)*1.9:0
+let stretch=1-.21*press-.045*pressed+.04*pulse+.015*Math.sin(now*.004)
+pet.style.transform='translate(-50%,calc(-97% - '+dy+'px)) translate('+shiver+'px,'+press*H*.033+'px) scale('+(1.88-.88*stretch)+','+stretch+')'
+pad.style.transform='scale('+(1+.08*press)+','+(1-.44*press)+')'
+eyes.style.scale='1 '+(now%3900<92&&!grip ? .11:Math.max(.14,1.02+pressed*.23-x*.5-shock*.92))
+jaw.style.scale=(1+x*.12)+' '+(.9-.62*x+shock*.59)
+leg.style.rotate=Math.min(20,Math.max(-20,v*2.2))+'deg';arm.style.rotate=(Math.sin(now*.004)*5+v*1.8+x*12)+'deg'
+let length=(.89*H-dy-S*.76-.05*H)/(.58*H)*400;document.getElementById('shaft').style.height=Math.max(7,84-39.5*x-S*76/H)+'%';let d=Math.max(8,length/9)
+loops.forEach(([back,front],i)=>{let a=i*d;back.setAttribute('d','M108 '+(a+d*.7)+'L12 '+(a+d));front.setAttribute('d','M12 '+a+' L108 '+(a+d*.7))})
+requestAnimationFrame(frame)}
+requestAnimationFrame(frame)
+</script></html>
