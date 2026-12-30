@@ -1,0 +1,76 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1, viewport-fit=cover"><title>学个锤子 · 万能提示词</title><style>
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}body{margin:0;background:#181715;display:grid;place-items:center;font-family:Arial,"PingFang SC",sans-serif;color:#191714}main{height:100vh;height:100dvh;width:min(100vw,55dvh,530px);overflow:hidden;position:relative;touch-action:none;isolation:isolate;background:radial-gradient(ellipse at 45% 47%,#fffef9 20%,#f5efe3);cursor:grab;container-type:size}header,footer{position:absolute;z-index:12;display:flex;justify-content:space-between;align-items:center;left:5%;width:90%;font:bold 3.3cqw monospace}header{top:max(2.4%,env(safe-area-inset-top))}footer{bottom:max(2%,env(safe-area-inset-bottom))}button{border:1.5px solid #201e18;border-radius:30px;background:transparent;font:inherit;color:inherit;padding:2cqw 3cqw;cursor:pointer}button:active{background:#d5fc03}h1{position:absolute;top:8%;font-size:min(21cqw,11cqh);margin:0;width:100%;line-height:1.05;text-align:center;font-weight:1000;letter-spacing:-.07em;-webkit-text-stroke:.046em}#line{position:absolute;top:22%;left:50%;transform:translateX(-50%) rotate(-3deg);background:#d6fa04;font-size:4.1cqw;padding:1.5cqw 3cqw;white-space:nowrap;font-weight:900;z-index:4}#pet{position:absolute;width:min(65cqw,34cqh);height:auto;overflow:visible;top:30%;left:50%;transform-origin:50% 80%;z-index:5;filter:drop-shadow(0 5px 3px #38230a22);pointer-events:none}#arm,#jaw,#leg,#eyes,#face{transform-box:fill-box;transform-origin:center}#arm{animation:swing 1.5s ease-in-out infinite alternate}@keyframes swing{to{rotate:6deg}}#jaw{transition:scale .09s}#base{position:absolute;top:79%;width:82%;left:9%;height:5%;background:linear-gradient(#302f2c,#181816);border-radius:50%;box-shadow:0 1cqh #14120f,0 2cqh 2cqh #35220444}#base:after{content:'';position:absolute;inset:12% 3%;border-radius:50%;border:1px dashed #938e79}#thing{position:absolute;bottom:19.4%;width:58%;left:21%;height:12%;transform-origin:50% 100%;z-index:2}#book{position:absolute;inset:0;background:repeating-linear-gradient(#fffaf0 0 2px,#d4c6ad 3px,#fffdf0 4px);border:solid #211f1b;border-width:0 0 6px 10px;border-radius:8px;transform:skewY(-4deg);box-shadow:0 8px 10px #0004}#lid{position:absolute;left:-5%;top:-13%;width:107%;height:85%;transform:skewX(-10deg);background:#ff5924;border-radius:6px;box-shadow:0 5px #b7350b;padding:1.4cqh 3cqw;color:#181716;font:bold 3cqw monospace}#lid strong{display:block;font:bold 8cqw/.97 Arial;letter-spacing:-.06em}#lid span{position:absolute;right:3%;top:14%;font-size:5cqw}#core{display:none;position:absolute;width:38%;height:100%;left:31%;border-radius:40%;background:linear-gradient(135deg,#8b877e,#fff 28%,#e0d9cb 32%,#77736e 58%,#deded8 80%);box-shadow:inset 0 0 0 3px #fff8,0 6px #514e48,0 10px 10px #0005;text-align:center;font:bold 9cqh/12cqh Arial;text-shadow:0 2px white}#tip{position:absolute;top:87%;width:100%;text-align:center;font-weight:800;font-size:3.65cqw}#tip i{font-style:normal;color:#ed4c10}#fx{position:absolute;inset:0;pointer-events:none;z-index:7;width:100%;height:100%}.note{position:absolute;background:#fffdf4;border-left:5px solid #ff5924;box-shadow:0 5px 17px #36250024;padding:3cqw;font-size:3.8cqw;font-weight:700;z-index:9;white-space:nowrap;pointer-events:none}.core #book{display:none}.core #core{display:block}#counter{letter-spacing:.06em}#reset{background:#191715;color:white}main:active{cursor:grabbing}
+</style><main id=box><header><span>●　PROMPT　/　01</span><button id=sound>声音 开</button></header><h1>学个锤子</h1><div id=line>又有新教程了？</div><div id=base></div><div id=thing><div id=book><div id=lid><strong>Prompt</strong>万能提示词大全 <span>✹</span></div></div><div id=core>?</div></div>
+<svg id=pet viewBox="0 0 340 320" xmlns="http://www.w3.org/2000/svg" aria-label="锤锤">
+<defs>
+<linearGradient id=g x2="0.15" y2="1"><stop stop-color="#f6ff75"/><stop offset=".27" stop-color="#daef00"/><stop offset=".69" stop-color="#bfd600"/><stop offset="1" stop-color="#829000"/></linearGradient>
+<radialGradient id=l cx=".35" cy=".21" r=".82"><stop stop-color="#f5ff64"/><stop offset=".48" stop-color="#d8ef00"/><stop offset=".85" stop-color="#adc100"/><stop offset="1" stop-color="#808c00"/></radialGradient>
+<linearGradient id=k><stop stop-color="#181412"/><stop offset=".35" stop-color="#49403a"/><stop offset="1" stop-color="#150e0b"/></linearGradient>
+<radialGradient id=w><stop stop-color="#fffdf5"/><stop offset=".8" stop-color="#f5e9da"/><stop offset="1" stop-color="#cbb6a4"/></radialGradient>
+<radialGradient id=t cy=".8"><stop stop-color="#ff8a38"/><stop offset="1" stop-color="#df370d"/></radialGradient>
+<filter id=s x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#361802" flood-opacity=".35"/></filter>
+</defs>
+<g id=leg><g fill="url(#l)"><rect x="106" y="244" width="57" height="65" rx="27" transform="rotate(-34 135 275)"/><rect x="185" y="248" width="57" height="64" rx="27" transform="rotate(32 211 280)"/></g><ellipse cx="133" cy="285" rx="20" ry="23" fill="#3b3026" transform="rotate(-32 133 285)"/></g>
+<rect x="136" y="150" width="74" height="130" rx="20" fill="url(#k)"/><path d="M137 228h72m-72 21h72" stroke="#15100c" opacity=".65"/>
+<g id=arm stroke="url(#g)" fill="url(#l)" stroke-width="19" stroke-linecap="round"><path d="M144 211Q86 235 64 193M197 211Q255 237 278 192" fill="none"/><g stroke="none" filter="url(#s)"><circle cx="64" cy="193" r="23"/><circle cx="80" cy="196" r="10"/><circle cx="278" cy="192" r="23"/><circle cx="262" cy="195" r="10"/></g></g>
+<g id=face transform="rotate(7 170 110)">
+<rect x="28" y="31" width="284" height="149" rx="50" fill="url(#g)"/>
+<g fill="url(#l)" filter="url(#s)"><rect x="4" y="13" width="73" height="181" rx="34"/><rect x="262" y="13" width="73" height="181" rx="34"/></g>
+<path d="M38 16Q-5 110 37 191M295 14Q348 113 299 192" stroke="#899404" fill="none" opacity=".35"/>
+<g id=jaw><path id=mouth fill="#251511" d="M105 111 Q171 127 232 113 C260 108 228 184 169 181 C106 181 82 104 105 111"/><ellipse cx="175" cy="161" rx="30" ry="12" fill="url(#t)"/><rect x="146" y="119" width="29" height="24" rx="6" fill="url(#w)"/></g>
+<g id=eyes filter="url(#s)"><g fill="url(#w)"><ellipse cx="122" cy="80" rx="47" ry="34"/><ellipse cx="218" cy="80" rx="47" ry="34"/></g><g id=pupils fill="#140d08"><circle cx="142" cy="87" r="13"/><circle cx="198" cy="87" r="13"/></g><path fill="url(#g)" d="M74 70 Q79 28 122 37 Q156 38 171 86 Q115 84 74 70 M170 86 Q184 26 233 39 Q261 44 266 68 Q230 83 170 86"/></g>
+</g></svg>
+<canvas id=fx></canvas><div id=tip><i>↓</i> 按住锤锤，往下猛砸</div><footer><span id=counter>还没开锤</span><button id=reset>重新装订 ↻</button></footer></main>
+<script>
+const $=s=>document.getElementById(s),[box,pet,eyes,pupils,arm,leg,jaw,thing,book,line,tip,fx,counter]=['box','pet','eyes','pupils','arm','leg','jaw','thing','book','line','tip','fx','counter'].map($)
+let W,H,size,ctx=fx.getContext('2d'),audio,quiet=false,particles=[],pages=[],round=0,hits=0,hold=null,y=0,v=0,target=0,last=0,smack=0,power=0,chew=0,intro=true,token=0,best=0
+function resize(){W=box.clientWidth;H=box.clientHeight;size=pet.clientWidth;fx.width=W*2;fx.height=H*2;ctx.setTransform(2,0,0,2,0,0)}resize();window.onresize=resize
+function init(){try{audio??=new AudioContext();audio.resume()}catch{}}
+function snd(freq,d=.09,g=.07,end=freq,type='sine',delay=0){if(!audio||quiet)return;let a=audio.createOscillator(),b=audio.createGain(),t=audio.currentTime+delay;a.type=type;a.frequency.value=freq;a.frequency.exponentialRampToValueAtTime(end,t+d);b.gain.setValueAtTime(g,t);b.gain.exponentialRampToValueAtTime(.0001,t+d);a.connect(b).connect(audio.destination);a.start(t);a.stop(t+d)}
+function contact(metal,p){if(metal){[740,1486,2330,3880].forEach((f,i)=>snd(f,.55-i*.08,.12/(i+1),f*.99));return}snd(178,.23,.28*p,38);snd(730,.075,.08*p,91,'triangle');for(let i=0;i<11;i++)snd(700+Math.random()*2000,.055,.018*p,210,'sawtooth',Math.random()*.08)}
+$('sound').onclick=()=>{init();quiet=!quiet;$('sound').textContent=quiet?'声音 关':'声音 开';snd(675)}
+function anim(el,a,d){return el.animate(a,{duration:d,easing:'cubic-bezier(.2,.75,.3,1)'})}
+function tell(s,t){line.textContent=s;if(t)tip.textContent=t;anim(line,[{scale:.8},{scale:1}],190)}
+function note(s,i){let a=document.createElement('div');a.className='note';a.textContent=s;a.style.cssText='top:'+(29+i*8.6)+'%;'+(i%2?'right:4%':'left:4%')+';rotate:'+(i%2?5:-5)+'deg';box.append(a);pages.push(a);return a}
+function clear(){pages.forEach(a=>a.remove());pages=[]}
+function after(ms,f){let k=token;setTimeout(()=>{if(k===token)f()},ms)}
+function bits(n,metal=false){for(let i=0;i<n;i++){let a=Math.random()*3.14;particles.push({x:W*(.34+.32*Math.random()),y:H*.716,dx:Math.cos(a)*W*(.4+Math.random()),dy:-H*(.16+Math.random()*.68),r:a,t:1,w:W*(.017+.052*Math.random()),c:(metal?['#ff7b11','#fadb16','#fff']:['#161410','#ff571c','#fff','#dfd4bf','#d0ef00'])[i%(metal?3:5)],metal})}}
+function reset(){token++;clear();intro=false;hits=round=smack=chew=0;hold=null;v=y=target=0;thing.className='';book.style.scale='';particles=[];tell('这次轻点。骗你的。','↓ 按住锤锤，往下猛砸');counter.textContent='还没开锤';anim(thing,[{translate:'0 -160px'},{translate:'0 0'},{scale:'1 .77'},{scale:'1'}],510);snd(188,.19,.11,733)}
+$('reset').onclick=reset
+function hit(p){let now=performance.now();if(smack&&now-smack<125)return;power=p;smack=now;hits++;target=0;y=1;v=0;let hard=round===3;contact(hard,p);if(!quiet)navigator.vibrate?.(hard?[12,24,10]:15);bits(hard?19:Math.floor(39*p),hard)
+anim(box,[{translate:'0 0'},{translate:3*p+'px '+6*p+'px'},{translate:-4*p+'px -3px'},{translate:'0 0'}],160)
+anim(thing,[{scale:'1.12 .62'},{scale:'.94 1.1'},{scale:'1'}],260)
+counter.textContent='第 '+hits+' 锤　/　'+(hard?'反伤':p>.89?'暴击！':p>.53?'正中':'轻敲')
+if(hard){v=-15;after(80,()=>{v=-22});tell(['别砸了！这得你自己想。','你替我问问，我想吃啥？','再砸，我就要工伤了。'][Math.min(2,hits-4)]||'这块有点硬。','砸不碎的「问题定义」 · 你到底要什么？');anim(eyes,[{scale:'1 .05'},{scale:'1 1.24'},{scale:'1'}],525);return}
+if(p<.38){tell('给我挠痒呢？','往下甩快一点，或者点一下书');return}
+round++;if(round===1){book.style.scale='1 .8';tell('一锤下去，全是套话。','继续砸 · 把套话抖出来');['你是一位世界顶级专家…','请深呼吸，一步一步思考…','做得好给你 200 美元小费！'].forEach((s,i)=>anim(note(s,i+1),[{translate:'0 190px',scale:.4},{translate:'0 0',scale:1}],380+i*95))}
+if(round===2){tell('好长。嗦一口。','再来一锤，看看剩下什么');book.style.scale='1 .45';chew=now;pages.forEach((a,i)=>{let b=a.getBoundingClientRect(),r=box.getBoundingClientRect();anim(a,[{opacity:1},{translate:(r.left+W*.5-b.left-b.width/2)+'px '+(H*.44+r.top-b.top)+'px',scale:'.08',opacity:0}],500+i*120).onfinish=()=>a.remove();snd(280,.21,.07,1130,'triangle',.2+i*.12)})}
+if(round===3){clear();thing.className='core';tell('咦，硌牙。','这颗问号，砸得碎吗？');anim($('core'),[{translate:'0 -120%',rotate:'-80deg'},{translate:'0 0',rotate:'8deg'},{rotate:'0deg'}],470)}
+}
+function frame(now){let dt=Math.min(.033,(now-last)/1000);last=now;let age=now-smack,impact=smack&&age<72
+if(!impact){let f=hold?34:18;for(let k=0;k<4;k++){v+=((target-y)*f*f-1.26*f*v)*dt/4;y+=v*dt/4}if(!hold&&age<94&&smack)v=-11*power}
+let lift=hold?0:Math.sin(now*.003)*H*.009,angle=7-95*y
+let drop=(H*([.375,.4,.44,.39][round])-size*1.17)*y
+let scale=impact?1-power*.055:1
+pet.style.transform='translate(-50%,0) translate('+size*.37*y+'px,'+(lift+drop)+'px) scale('+(2-scale)+','+scale+') rotate('+angle+'deg)'
+leg.style.rotate=(Math.sin(now*.005)*9+v*2)+'deg';arm.style.rotate=(v*-2)+'deg'
+jaw.style.scale=chew&&now-chew<890?'1.22 '+(1.5+.4*Math.sin(now*.025)):impact?'1 .24':'1'
+if(!hold)eyes.style.scale=now%3800<110?'1 .1':'1'
+ctx.clearRect(0,0,W,H)
+for(let b of particles){b.x+=b.dx*dt;b.y+=b.dy*dt;b.dy+=H*1.65*dt;b.r+=dt*10;b.t-=dt*(b.metal?2.3:.91);ctx.save();ctx.translate(b.x,b.y);ctx.rotate(b.r);ctx.globalAlpha=Math.min(1,Math.max(0,b.t*2));ctx.fillStyle=b.c;ctx.fillRect(-b.w/2,0,b.w,b.w*(b.metal?.13:.55));ctx.restore()}
+particles=particles.filter(b=>b.t>0&&b.y<H);requestAnimationFrame(frame)}
+requestAnimationFrame(frame)
+box.onpointerdown=e=>{if(e.target.closest('button')||hold)return;init();if(intro){intro=false;token++;clear();tell('拿我砸。对，就那本。')}box.setPointerCapture(e.pointerId);hold={id:e.pointerId,x:e.clientX,y:e.clientY,last:e.clientY,t:e.timeStamp,speed:0,level:0};target=-.12;snd(550,.05,.05,220);eyes.style.scale='1 1.12'}
+box.onpointermove=e=>{let r=box.getBoundingClientRect();pupils.setAttribute('transform','translate('+((e.clientX-r.left)/W-.5)*24+' 5)');if(!hold||e.pointerId!==hold.id)return;let h=hold,d=(e.clientY-h.y)/H;h.speed=Math.max(0,h.speed*.65,(e.clientY-h.last)/Math.max(6,e.timeStamp-h.t));h.last=e.clientY;h.t=e.timeStamp;target=Math.max(-.65,Math.min(.98,d*4.4-.12));let level=Math.floor(-target*6);if(level>h.level){snd(690+level*189,.035,.07,300);h.level=level}
+if(d>.19||d>.068&&h.speed>.76){hold=null;hit(Math.min(1.25,.4+h.speed*.67+d))}}
+box.onpointerup=e=>{if(!hold||hold.id!==e.pointerId)return;let h=hold;hold=null;target=0;let dy=e.clientY-h.y,dx=e.clientX-h.x
+if(Math.abs(dx)>39&&Math.abs(dy)<40){tell('再摸两下。就两下。');anim(eyes,[{transform:'scaleY(.1)'},{transform:'scaleY(.1)'},{transform:'none'}],750);snd(350,.25,.1,800);return}
+if(dy< -26){target=.85;after(76,()=>hit(1.13));return}
+if(dy>15){hit(Math.min(1,.21+h.speed*.65+dy/H));return}
+if((e.clientY-box.getBoundingClientRect().top)/H<.61){tell(['我是锤子，不是猫。','书在下面。','你倒是往下抡啊。'][best++%3]);v=6;snd(240,.13,.1,90);return}
+target=.92;after(92,()=>hit(.63))}
+box.onpointercancel=()=>{hold=null;target=0}
+window.onkeydown=e=>{if(e.code==='Space'){e.preventDefault();init();if(intro){intro=false;clear();token++}hit(.9)}}
+;['再不学 Agent 就晚了！','这 100 个 Skill，建议收藏','刚刚！昨天的教程过期了'].forEach((s,i)=>after(100+i*320,()=>anim(note(s,i),[{translate:'0 -150px'},{translate:'0 0'}],260)))
+after(1260,()=>{intro=false;clear();bits(42);v=9;tell('学个锤子。先砸一本！')})
+</script></html>
