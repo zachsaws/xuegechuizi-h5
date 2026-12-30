@@ -1,0 +1,81 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1, viewport-fit=cover"><title>学个锤子 · 退课办</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:#21201d;color:#181613;font-family:Arial,"PingFang SC",sans-serif;user-select:none}main{position:relative;width:min(100%,520px);margin:auto;height:100dvh;min-height:540px;overflow:hidden;background:radial-gradient(ellipse at center,#fffdf7,#f6f2e8);touch-action:none;isolation:isolate}header,footer{position:absolute;left:5%;width:90%;display:flex;align-items:center;justify-content:space-between;z-index:3}header{top:max(2.5%,env(safe-area-inset-top));font:bold 12px monospace}button{cursor:pointer;font:inherit;color:inherit;border:0;background:none;font-weight:800;padding:9px}button:active{scale:.94}#sound{border:1px solid;border-radius:25px;padding:6px 12px}.dot{display:inline-block;background:#c4ed00;width:10px;height:10px;border:1px solid;border-radius:50%;margin-right:6px}h1{position:absolute;top:8%;margin:0;width:100%;text-align:center;font-size:min(21vw,11vh,108px);font-weight:1000;letter-spacing:-.075em;line-height:1.15;-webkit-text-stroke:.045em;transform:scaleX(1.04);padding-right:.07em}#say{position:absolute;top:23%;left:50%;transform:translateX(-50%) rotate(-3deg);font-weight:900;background:#d5ff00;padding:7px 13px;white-space:nowrap;font-size:min(4vw,18px);z-index:2}
+#stage{position:absolute;top:29%;height:55%;width:100%}#pet{position:absolute;left:16%;top:12%;width:68%;height:75%;overflow:visible;cursor:grab;transform-origin:50% 70%}#shadow{position:absolute;bottom:11%;width:50%;left:25%;height:6%;background:radial-gradient(#331d0b50,transparent 70%);filter:blur(4px)}
+.food{position:absolute;padding:9px 12px;min-width:56px;border-radius:11px;font-size:clamp(13px,3.8vw,19px);font-weight:900;background:var(--c);color:white;box-shadow:inset 1px 2px 3px #fff7,0 5px 0 var(--b),0 12px 12px #25100029;rotate:var(--r);cursor:grab;animation:drift 3s ease-in-out infinite alternate;animation-delay:var(--d)}@keyframes drift{to{translate:0 -7px;rotate:calc(var(--r) + 6deg)}}.drag{animation:none;z-index:10;scale:1.18}footer{bottom:max(3%,env(safe-area-inset-bottom));gap:12px;font-size:14px}#book,.black{border-radius:35px;background:#171615;color:white;padding:15px 19px}b{color:#d6ff00}#hint{text-align:center;position:absolute;width:100%;bottom:11%;font-size:13px;font-weight:700;opacity:.75}.pop{position:absolute;pointer-events:none;font-weight:900;z-index:8;font-size:26px}
+#ticket{position:absolute;bottom:3%;left:5%;width:90%;padding:20px;background:#fffef6;z-index:6;box-shadow:0 9px 55px #25190745;transform:rotate(-1deg);border-top:6px solid #171615;animation:up .35s} @keyframes up{from{translate:0 70%;opacity:0}}#ticket small{font:bold 12px monospace}h2{margin:14px 0;font-size:23px}mark{background:#d6ff00}p{line-height:1.6;margin:10px 0 14px;font-size:15px}#ticket div{display:flex;justify-content:space-between;border-top:1px dashed;padding-top:12px}.black{padding:11px 16px}dialog{width:min(92%,440px);border:0;padding:14px;background:#fffdf7;text-align:center;max-height:95dvh}dialog::backdrop{background:#161411ba}#card{width:100%;max-height:72vh;object-fit:contain;user-select:auto}#face,#jaw,#eyes,#arm,#leg{transform-box:fill-box;transform-origin:center}#pet *{pointer-events:none}
+#pet{filter:drop-shadow(0px 7px 5px #43240122)}#ticket:not([hidden]){animation:up .3s}main:has(#ticket:not([hidden])) footer,main:has(#ticket:not([hidden])) #hint{visibility:hidden}@media(max-height:680px){#say{top:21%}#ticket{padding:12px}h2{font-size:19px}#hint{bottom:13%}.food{padding:7px 10px}} </style>
+<main><header><span><i class=dot></i>退课办 · 营业中</span><button id=sound>声音 开</button></header><h1>学个锤子</h1><div id=say>学不完？喂给我。</div>
+<div id=stage><div id=shadow></div>
+<svg id=pet viewBox="0 0 340 320" xmlns="http://www.w3.org/2000/svg" aria-label="锤锤">
+<defs>
+<linearGradient id=g x2="0.15" y2="1"><stop stop-color="#f6ff75"/><stop offset=".27" stop-color="#daef00"/><stop offset=".69" stop-color="#bfd600"/><stop offset="1" stop-color="#829000"/></linearGradient>
+<radialGradient id=l cx=".35" cy=".21" r=".82"><stop stop-color="#f5ff64"/><stop offset=".48" stop-color="#d8ef00"/><stop offset=".85" stop-color="#adc100"/><stop offset="1" stop-color="#808c00"/></radialGradient>
+<linearGradient id=k><stop stop-color="#181412"/><stop offset=".35" stop-color="#49403a"/><stop offset="1" stop-color="#150e0b"/></linearGradient>
+<radialGradient id=w><stop stop-color="#fffdf5"/><stop offset=".8" stop-color="#f5e9da"/><stop offset="1" stop-color="#cbb6a4"/></radialGradient>
+<radialGradient id=t cy=".8"><stop stop-color="#ff8a38"/><stop offset="1" stop-color="#df370d"/></radialGradient>
+<filter id=s x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#361802" flood-opacity=".35"/></filter>
+</defs>
+<g id=leg><g fill="url(#l)"><rect x="106" y="244" width="57" height="65" rx="27" transform="rotate(-34 135 275)"/><rect x="185" y="248" width="57" height="64" rx="27" transform="rotate(32 211 280)"/></g><ellipse cx="133" cy="285" rx="20" ry="23" fill="#3b3026" transform="rotate(-32 133 285)"/></g>
+<rect x="136" y="150" width="74" height="130" rx="20" fill="url(#k)"/><path d="M137 228h72m-72 21h72" stroke="#15100c" opacity=".65"/>
+<g id=arm stroke="url(#g)" fill="url(#l)" stroke-width="19" stroke-linecap="round"><path d="M144 211Q86 235 64 193M197 211Q255 237 278 192" fill="none"/><g stroke="none" filter="url(#s)"><circle cx="64" cy="193" r="23"/><circle cx="80" cy="196" r="10"/><circle cx="278" cy="192" r="23"/><circle cx="262" cy="195" r="10"/></g></g>
+<g id=face transform="rotate(7 170 110)">
+<rect x="28" y="31" width="284" height="149" rx="50" fill="url(#g)"/>
+<g fill="url(#l)" filter="url(#s)"><rect x="4" y="13" width="73" height="181" rx="34"/><rect x="262" y="13" width="73" height="181" rx="34"/></g>
+<path d="M38 16Q-5 110 37 191M295 14Q348 113 299 192" stroke="#899404" fill="none" opacity=".35"/>
+<g id=jaw><path id=mouth fill="#251511" d="M105 111 Q171 127 232 113 C260 108 228 184 169 181 C106 181 82 104 105 111"/><ellipse cx="175" cy="161" rx="30" ry="12" fill="url(#t)"/><rect x="146" y="119" width="29" height="24" rx="6" fill="url(#w)"/></g>
+<g id=eyes filter="url(#s)"><g fill="url(#w)"><ellipse cx="122" cy="80" rx="47" ry="34"/><ellipse cx="218" cy="80" rx="47" ry="34"/></g><g id=pupils fill="#140d08"><circle cx="142" cy="87" r="13"/><circle cx="198" cy="87" r="13"/></g><path fill="url(#g)" d="M74 70 Q79 28 122 37 Q156 38 171 86 Q115 84 74 70 M170 86 Q184 26 233 39 Q261 44 266 68 Q230 83 170 86"/></g>
+</g></svg></div>
+<div id=hint>拖到嘴边投喂 · 摸摸脑袋哄它</div>
+<footer><button id=next>换一盘 ↻</button><button id=book>我的退课单　<b id=count>0/8</b></button></footer>
+<section id=ticket hidden></section><dialog id=sheet><img id=card><br><button id=closeit>继续喂</button><button class=black id=save>保存退课单 ↓</button></dialog></main>
+<script>
+const $=id=>document.getElementById(id),main=document.querySelector('main')
+const menu=[
+['Prompt','背一百套万能模板','说清楚你要什么','面吃完了。这句话嚼不动。','同一件事，给一个满意的例子，再说清你最不想要什么。','〰'],
+['Agent','同时养十个助手','在哪一步叫停','我派了三个我，去开了三个会。','先指定哪一步必须让你点头，比如发邮件之前。','🤖'],
+['Skill','把热门技能装个遍','把重复的事讲明白','学会后空翻了。谁教我落地？','找出本周做了三次的事，写下输入、步骤和合格样例。','★'],
+['Python','从头背完语法书','查出算错的那一行','它还在我肚子里跑！','拿五行自己算过的数据试程序，故意放一行空值。','🐍'],
+['AI 视频','追完每个模型的参数','镜头里谁在干什么','导演，给我的下巴一个特写。','先用三张草图讲清开头、转折和结尾。','▶'],
+['英语','出差前背完整本词典','当面确认没听懂的事','Sorry，我只吃了字母表。','用自己的话复述对方的报价，再问一遍是否含税。','A'],
+['Vibe Coding','每个编辑器都学一遍','亲手试坏自己的产品','糟糕，删到我自己了。','先列三个最容易出错的操作。比如连续点两次付款。','✕'],
+['AI 工具大全','逐一试遍百款神器','定义什么才算好用','嗝。解压后比我家还大。','只拿一件真实工作对比两款工具，计时到你能交付为止。','✦']]
+let page=0,held,busy=false,mute=false,ctx,nap,timer,hits=0,pat=0,angry=false,log={},current=0
+try{log=JSON.parse(localStorage.chui||'{}')}catch{}
+function tick(f=420){try{if(mute)return;ctx??=new AudioContext();ctx.resume();let a=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;a.frequency.value=f;a.frequency.exponentialRampToValueAtTime(f*.42,t+.11);g.gain.value=.065;g.gain.exponentialRampToValueAtTime(.001,t+.15);a.connect(g).connect(ctx.destination);a.start();a.stop(t+.16)}catch{}}
+sound.onclick=()=>{mute=!mute;sound.textContent='声音 '+(mute?'关':'开');tick()}
+function move(el,frames,d=430,n=1){return el.animate(frames.map(transform=>({transform})),{duration:d,iterations:n,easing:'ease-in-out'})}
+const rest=move(pet,['translateY(0)','translateY(-4%) rotate(-3deg)','translateY(0)'],2900,Infinity)
+move(leg,['rotate(-9deg)','rotate(12deg)','rotate(-9deg)'],1900,Infinity)
+move(arm,['rotate(2deg)','rotate(-3deg)','rotate(2deg)'],2100,Infinity)
+function talk(s){say.textContent=s}
+function awake(){clearTimeout(nap);eyes.style.scale='';nap=setTimeout(()=>{if(!held&&!busy&&ticket.hidden){eyes.style.scale='1 .08';talk('呼……别给我报班。')}},17000)}
+awake();setInterval(()=>{if(!held&&!busy)move(eyes,['scaleY(1)','scaleY(.06)','scaleY(1)'],190)},4000)
+function burst(str,n=9){for(let i=0;i<n;i++){let e=document.createElement('span');e.className='pop';e.style.cssText='top:50%;left:48%;color:'+(i%2?'#ff5616':'#111');e.textContent=str;main.append(e);let a=i*6.28/n;e.animate([{transform:'scale(.4)'},{transform:'translate('+Math.cos(a)*145+'px,'+Math.sin(a)*149+'px) rotate('+i*25+'deg)',opacity:1,offset:.7},{opacity:0,transform:'translate('+Math.cos(a)*170+'px,'+(Math.sin(a)*180+30)+'px)'}],920).onfinish=()=>e.remove()}}
+function draw(){document.querySelectorAll('.food').forEach(x=>x.remove());for(let j=0;j<4;j++){let i=4*page+j,e=document.createElement('button');e.className='food';e.dataset.i=i;e.textContent=menu[i][0];e.style.cssText=(j%2?'right':'left')+':5%;top:'+[6,12,73,79][j]+'%;--c:'+['#36322f','#ff5c17','#383331','#5143ed'][j]+';--b:'+['#151312','#b93303','#161410','#292193'][j]+';--r:'+[-14,12,9,-9][j]+'deg;--d:-'+j*.67+'s';stage.append(e);e.onclick=ev=>{if(ev.detail===0&&!busy)eat(e,i)}}count.textContent=Object.keys(log).length+'/8'}
+draw();$('next').onclick=()=>{if(busy||held)return;awake();page=1-page;draw();talk(page?'有没有硬菜？':'这盘我熟。');tick()}
+function point(e){let b=pet.getBoundingClientRect();return [(e.clientX-b.left)/b.width-.5,(e.clientY-b.top)/b.height-.45]}
+stage.onpointerdown=e=>{if(busy||held)return;awake();let f=e.target.closest('.food');if(!f&&e.target!==pet)return;stage.setPointerCapture(e.pointerId);held={x:e.clientX,y:e.clientY,f,id:e.pointerId,d:0};if(f){f.classList.add('drag');talk('再近点，够不到。')}else{timer=setTimeout(()=>{if(held&&held.d<10){held.long=true;pet.style.scale='1.21 .64';talk('谁把我压成了饼？')}},420)}}
+main.onpointermove=e=>{if(busy)return;let [x,y]=point(e);pupils.setAttribute('transform','translate('+Math.max(-16,Math.min(16,x*38))+' '+Math.max(-4,Math.min(11,y*30))+')');if(!held||held.id!==e.pointerId)return;let h=held,dx=e.clientX-h.x,dy=e.clientY-h.y;h.d=Math.max(h.d,Math.hypot(dx,dy));if(h.f){h.f.style.animation='none';h.f.style.transform='translate('+dx+'px,'+dy+'px)';h.f.style.rotate='0deg';h.f.style.scale='1';jaw.style.scale=Math.hypot(x,y)<.37?'1.27 1.88':'1.05 1.2';pet.style.rotate=x*10+'deg'}else if(h.d>9){pet.style.rotate=dx*.16+'deg';pet.style.translate=dx*.42+'px '+dy*.45+'px';if(Math.abs(dx)>20&&Math.abs(dy)<40){h.rub=true;eyes.style.scale='1 .18'}}}
+stage.onpointercancel=()=>{clearTimeout(timer);held=null;pet.style.cssText=jaw.style.cssText='';draw();awake()}
+stage.onpointerup=e=>{if(!held||held.id!==e.pointerId)return;clearTimeout(timer);let h=held;held=null;pet.style.cssText=jaw.style.cssText='';awake();if(h.f){if(h.d<10||Math.hypot(...point(e))<.45)eat(h.f,+h.f.dataset.i);else{draw();talk('差一点就吃到了！')}return}
+tick(h.rub?850:310);if(h.rub){angry=false;hits=0;burst('♥',6);talk(['好吧，原谅你了。','再往左一点。','我允许你摸，没允许你停。'][pat++%3]);move(eyes,['scaleY(.1)','scaleY(.1)','scaleY(1)'],750)}
+else if(h.long||h.d>30){talk(h.long?'弹回来啦！':'我不是流星锤！');move(pet,['scale(.8,1.3)','translateY(-22%) rotate(15deg)','scale(1.1,.8)','none'],650)}
+else{hits++;if(hits>=3)angry=true;talk(angry?'敲晕了！摸摸头再喂。':hits===1?'我才是锤子。':'怎么又是我挨锤？');move(pet,['rotate(-12deg)','rotate(12deg)','none'],210,2);burst(angry?'!':'✦',4)}}
+const wait=ms=>new Promise(r=>setTimeout(r,ms))
+async function eat(e,i){if(busy)return;if(angry){draw();talk('先在脑袋上左右摸摸。');move(pet,['rotate(-8deg)','rotate(8deg)','none'],300);return}busy=true;current=i;awake();tick(640);let a=e.getBoundingClientRect(),b=jaw.getBoundingClientRect();e.style.opacity=0;let c=e.cloneNode(true);c.style.cssText='position:fixed;animation:none;background:#202020;z-index:20;left:'+a.left+'px;top:'+a.top+'px';document.body.append(c);jaw.style.scale='1.27 1.9';let dx=b.left+b.width/2-a.left-a.width/2,dy=b.top+b.height/2-a.top-a.height/2
+if(i===0){c.style.background='white';c.style.color='black';c.style.width='210px';c.textContent='Prompt ～～～～～～'}
+await move(c,['none','translate('+dx+'px,'+dy+'px) rotate(32deg) scale(.03)'],i===0?740:365).finished;c.remove();jaw.style.scale='';tick(190);move(jaw,['scaleY(1)','scaleY(.18)','scaleY(1)'],175,3)
+if(i===4){main.animate([{boxShadow:'inset 0 0 #111'},{boxShadow:'inset 0 95px #111,inset 0 -95px #111'},{boxShadow:'inset 0 0 #111'}],1250)}
+if(i===5)burst('ABC',5)
+if(i===7)burst('📦',11)
+if(i===3)move(leg,['translateX(-23px)','translateX(23px)','none'],160,6)
+let fx=['rotate(-14deg)','scale(.81)','rotate(360deg)','skewX(17deg)','scale(1.4)','rotate(17deg)','translateX(-18px)','scale(1.36,1.12)'][i]
+if(i===1)for(let n of [-1,1]){let d=pet.cloneNode(true);d.removeAttribute('id');d.style.cssText='position:absolute;left:30%;width:40%;top:30%';stage.append(d);move(d,['scale(0)','translateX('+n*83+'%) rotate(20deg)','scale(0)'],1100).onfinish=()=>d.remove()}
+if(i===6)pet.style.filter='hue-rotate(140deg) drop-shadow(8px 0 red)'
+move(pet,['none',fx,i===2?'rotate(360deg)':'none'],i===6?140:810,i===6?6:1);talk(menu[i][3]);await wait(680);pet.style.filter='';tick(1030);burst(menu[i][5]);await wait(530)
+ticket.innerHTML='<small>退课办　/　'+menu[i][0]+'</small><h2>吐回来了　<mark>'+menu[i][2]+'</mark></h2><p>吃掉了「'+menu[i][1]+'」。'+menu[i][4]+'</p><div><button id="again">先不收</button><button class=black id="keep">收下，继续喂 →</button></div>';ticket.hidden=false;$('again').onclick=()=>done(false);$('keep').onclick=()=>done(true)}
+function done(yes){if(yes){log[current]=1;try{localStorage.chui=JSON.stringify(log)}catch{}}ticket.hidden=true;busy=false;draw();talk(yes?'收好了。还有吗？':'这口当我没吃。');tick();awake()}
+book.onclick=()=>{if(busy)return;let keys=Object.keys(log);if(!keys.length){talk('先喂一口，再收下字条。');return}let v=document.createElement('canvas');v.width=900;v.height=1200;let g=v.getContext('2d');g.fillStyle='#d6ff00';g.fillRect(0,0,900,1200);g.fillStyle='#161410';let line=(s,y,z)=>{g.font='900 '+z+'px sans-serif';g.fillText(s,52,y,795)};line('学个锤子  /  2027',90,39);line('我的退课单',238,118);line('这几样，我决定只学到这里。',330,44);keys.forEach((k,i)=>line(menu[k][0]+'   →   '+menu[k][2],445+i*80,36));line('退课办    /    锤锤 盖牙印 ✓',1140,32);card.src=v.toDataURL();sheet.showModal()}
+closeit.onclick=()=>sheet.close();save.onclick=()=>{let a=document.createElement('a');a.download='我的退课单.png';a.href=card.src;a.click()}
+</script></html>
