@@ -1,0 +1,129 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>学个锤子 · 学不完？喂给锤锤。</title>
+<style>
+*{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}body{margin:0;color:#191813;background:#1d1b18;font-family:Arial,"PingFang SC",sans-serif;display:grid;place-items:center;overscroll-behavior:none}main{width:min(100vw,62vh,560px);height:100vh;height:100dvh;container-type:size;position:relative;overflow:hidden;background:radial-gradient(ellipse at 48% 45%,#fffef8,#f9f5ed 64%,#efe9dd);touch-action:none;isolation:isolate}
+header,footer{display:flex;position:absolute;width:88%;left:6%;align-items:center;justify-content:space-between;z-index:10}header{top:max(2.6%,env(safe-area-inset-top));font:900 3.4cqw Arial}button{color:inherit;border:0;background:none;font:inherit;cursor:pointer;touch-action:manipulation}button:active{scale:.94}#audio{border:1.5px solid;padding:1.8cqw 3cqw;border-radius:30px}#audio.active{background:#191813;color:#daff00}header b{background:#191813;color:#fff;padding:1.4cqw 2cqw;border-radius:8px;margin-right:2cqw}h1{margin:0;position:absolute;width:100%;top:8.6%;text-align:center;font-size:min(21.4cqw,11cqh);line-height:1.15;letter-spacing:-.07em;padding-right:.07em;font-weight:1000;-webkit-text-stroke:.047em}
+#speech{position:absolute;top:24%;width:100%;text-align:center;pointer-events:none}mark{display:inline-block;rotate:-3deg;font-size:4.25cqw;font-weight:900;background:#d7fb00;padding:1.55cqw 3cqw}#arena{position:absolute;inset:28% 0 16%;touch-action:none;cursor:grab}#arena:active{cursor:grabbing}#arena *{pointer-events:none}
+#pet{position:absolute;top:0;left:0;overflow:visible;z-index:4;transform-origin:50% 77%;will-change:transform}#arm,#leg,#eyes,#jaw,#face{transform-box:fill-box;transform-origin:center}
+#shadow{position:absolute;width:46%;left:27%;height:7%;background:radial-gradient(ellipse,#37201052,transparent 68%);filter:blur(3px)}
+.key{position:absolute;width:20%;height:13.5%;border-radius:3.5cqw;background:linear-gradient(140deg,#534f4a,#201e1e 72%);box-shadow:inset 2px 2px 3px #fff5, inset -2px -2px 3px #0004,0 1.6cqw #0d0d0b,0 2.3cqw 0 #282321,0 4cqw 4cqw #46200244;color:white;display:flex;align-items:center;justify-content:center;font-size:4.3cqw;font-weight:900;letter-spacing:-.04em;z-index:2}
+#left{left:1%;rotate:-9deg}#right{right:1%;rotate:9deg;background:linear-gradient(135deg,#ff935d,#fb510f 65%);box-shadow:inset 2px 2px 3px #fff7,inset -2px -2px 4px #98270750,0 1.6cqw #c03708,0 2.3cqw #8f2a0c,0 4cqw 4cqw #53200545}
+#fx{position:absolute;inset:0;z-index:6;width:100%;height:100%}
+#grip{position:absolute;font:bold 6cqw monospace;letter-spacing:.1em;width:100%;text-align:center;z-index:1;color:#857f73;animation:drag 1.6s ease-in-out infinite} @keyframes drag{50%{letter-spacing:.36em;opacity:.48}}
+#hint{position:absolute;bottom:13.3%;width:100%;text-align:center;font-size:4cqw;font-weight:800}footer{bottom:max(3.5%,env(safe-area-inset-bottom));border-top:2px solid;padding-top:2.4cqw;font-size:3.3cqw;font-weight:bold}#stash{border-radius:5cqw;padding:2.6cqw 4cqw;background:#181716;color:white}#stash b{color:#d5ff00}
+#slip{position:absolute;bottom:3.5%;width:90%;left:5%;background:#fffef6;box-shadow:0 7px 40px #3218002b;z-index:12;border-top:6px solid;padding:4.3cqw 5cqw;transform-origin:50% 0;rotate:-1.5deg}
+#slip small{font:900 3.1cqw monospace}#slip h2{font-size:6.3cqw;margin:2cqw 0;line-height:1.12}#slip p{font-size:4cqw;line-height:1.42;margin:1.8cqw 0 3cqw}#slip div{border-top:1px dashed;display:flex;justify-content:space-between;padding-top:2.6cqw;font-size:3.75cqw;font-weight:bold}#go{background:#d7fa00;padding:2.5cqw 4cqw}
+dialog{width:min(92%,445px);border:none;background:#fffdf5;border-radius:15px;text-align:center;padding:12px;color:inherit}dialog::backdrop{background:#15100caa}dialog img{width:100%;object-fit:contain;max-height:74dvh;-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}dialog button{font-weight:bold;padding:14px}dialog button:last-child{background:#191813;color:#fff;border-radius:40px}
+main:has(#slip:not([hidden])) footer{visibility:hidden}#face{transition:rotate .14s}#card{-webkit-touch-callout:default}</style><main id=box>
+<header><span><b id=idx>01 / 03</b><span id=label>Prompt</span></span><button id=audio>开启声音</button></header>
+<h1>学个锤子</h1><div id=speech><mark id=say>学不完？喂给我。</mark></div>
+<div id=arena tabindex=0 role=application aria-label="抓住锤锤左右挥动，或用方向键撞击。"><div id=shadow></div><div class=key id=left></div><div class=key id=right></div><div id=grip>‹‹　　　　››</div>
+<svg id=pet viewBox="0 0 340 320" xmlns="http://www.w3.org/2000/svg" aria-label="锤锤">
+<defs>
+<linearGradient id=g x2="0.15" y2="1"><stop stop-color="#f6ff75"/><stop offset=".27" stop-color="#daef00"/><stop offset=".69" stop-color="#bfd600"/><stop offset="1" stop-color="#829000"/></linearGradient>
+<radialGradient id=l cx=".35" cy=".21" r=".82"><stop stop-color="#f5ff64"/><stop offset=".48" stop-color="#d8ef00"/><stop offset=".85" stop-color="#adc100"/><stop offset="1" stop-color="#808c00"/></radialGradient>
+<linearGradient id=k><stop stop-color="#181412"/><stop offset=".35" stop-color="#49403a"/><stop offset="1" stop-color="#150e0b"/></linearGradient>
+<radialGradient id=w><stop stop-color="#fffdf5"/><stop offset=".8" stop-color="#f5e9da"/><stop offset="1" stop-color="#cbb6a4"/></radialGradient>
+<radialGradient id=t cy=".8"><stop stop-color="#ff8a38"/><stop offset="1" stop-color="#df370d"/></radialGradient>
+<filter id=s x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#361802" flood-opacity=".35"/></filter>
+</defs>
+<g id=leg><g fill="url(#l)"><rect x="106" y="244" width="57" height="65" rx="27" transform="rotate(-34 135 275)"/><rect x="185" y="248" width="57" height="64" rx="27" transform="rotate(32 211 280)"/></g><ellipse cx="133" cy="285" rx="20" ry="23" fill="#3b3026" transform="rotate(-32 133 285)"/></g>
+<rect x="136" y="150" width="74" height="130" rx="20" fill="url(#k)"/><path d="M137 228h72m-72 21h72" stroke="#15100c" opacity=".65"/>
+<g id=arm stroke="url(#g)" fill="url(#l)" stroke-width="19" stroke-linecap="round"><path d="M144 211Q86 235 64 193M197 211Q255 237 278 192" fill="none"/><g stroke="none" filter="url(#s)"><circle cx="64" cy="193" r="23"/><circle cx="80" cy="196" r="10"/><circle cx="278" cy="192" r="23"/><circle cx="262" cy="195" r="10"/></g></g>
+<g id=face >
+<rect x="28" y="31" width="284" height="149" rx="50" fill="url(#g)"/>
+<g fill="url(#l)" filter="url(#s)"><rect x="4" y="13" width="73" height="181" rx="34"/><rect x="262" y="13" width="73" height="181" rx="34"/></g>
+<path d="M38 16Q-5 110 37 191M295 14Q348 113 299 192" stroke="#899404" fill="none" opacity=".35"/>
+<g id=jaw><path id=mouth fill="#251511" d="M105 111 Q171 127 232 113 C260 108 228 184 169 181 C106 181 82 104 105 111"/><ellipse cx="175" cy="161" rx="30" ry="12" fill="url(#t)"/><rect x="146" y="119" width="29" height="24" rx="6" fill="url(#w)"/></g>
+<g id=eyes filter="url(#s)"><g fill="url(#w)"><ellipse cx="122" cy="80" rx="47" ry="34"/><ellipse cx="218" cy="80" rx="47" ry="34"/></g><g id=pupils fill="#140d08"><circle cx="142" cy="87" r="13"/><circle cx="198" cy="87" r="13"/></g><path fill="url(#g)" d="M74 70 Q79 28 122 37 Q156 38 171 86 Q115 84 74 70 M170 86 Q184 26 233 39 Q261 44 266 68 Q230 83 170 86"/></g>
+</g></svg>
+<canvas id=fx></canvas></div>
+<div id=hint>按住锤柄左右甩，砸碎两边的键帽</div>
+<footer><span id=info>松手，锤锤开饭。</span><button id=stash>砸不碎的东西　<b id=total>0</b></button></footer>
+<section id=slip hidden><small id=tag></small><h2 id=keep></h2><p id=copy></p><div><button id=again>再砸一次</button><button id=go>下一口 →</button></div></section>
+<dialog id=sheet><img id=card alt="我的三件砸不碎的东西"><br><button id=back>接着玩</button><button id=save>保存图片 ↓</button></dialog>
+</main><script>
+const $=id=>document.getElementById(id)
+const [box,arena,pet,eyes,arm,leg,jaw,pupils,shadow,fx,say,hint,info,grip,slip,sheet,card]=['box','arena','pet','eyes','arm','leg','jaw','pupils','shadow','fx','say','hint','info','grip','slip','sheet','card'].map($)
+const food=[$('left'),$('right')],ctx=fx.getContext('2d')
+const rounds=[
+['Prompt','扮专家','背模板','你这提示词，够我嗦一整年。','这句我嚼不动。','先让 AI 问你','“先别动手。问我一个最能改变结果的问题，等我答完再问下一个。”','先问清楚，再动手'],
+['Agent','开分身','全自动','我派了个分身，去管另一个分身。','这步得你点头。','在哪一步喊停？','让它整理客户、起草邮件。发出去之前，把收件人和承诺条件留给你确认。','把最后的决定留给自己'],
+['Skill','装同款','囤百招','一百个技能，一个都没用上。','这招得从你身上学。','留下你改过的那一刀','找一份你改过的 AI 初稿，把改前、改后和原因放在一起。下次就用它教 AI。','把经验变成可复用的标准']]
+let R=0,W,H,S,home,X,Y,A=0,V=0,tx,ty,held=null,phase='play',prev=0,t=0,shock=0,side=0,face=0,objs=[],pieces=[],lastHit=0,unlocked=new Set(),ac,enabled=false,noise,blink=0,returnAt=0,feed=0,mood=0,seen=0,stamp=0
+const clamp=(a,l,h)=>Math.max(l,Math.min(a,h)),rand=()=>Math.random()-.5
+function anim(el,frames,d){return el.animate(frames,{duration:d,easing:'cubic-bezier(.23,.75,.27,1)'})}
+function talk(s){say.textContent=s;anim(say,[{translate:'0 6px',opacity:.4},{translate:'0 0',opacity:1}],180)}
+function init(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{};try{ac??=new AudioContext();ac.resume();if(!noise){noise=ac.createBuffer(1,ac.sampleRate*.34,ac.sampleRate);let buf=noise.getChannelData(0);for(let i=0;i<buf.length;i++)buf[i]=rand()*2}}catch{enabled=false}}
+function sound(f,end,d,g,type='sine',delay=0){if(!enabled||!ac)return;let o=type==='dust'?ac.createBufferSource():ac.createOscillator(),out=ac.createGain(),n=ac.currentTime+delay
+if(type==='dust'){o.buffer=noise;let q=ac.createBiquadFilter();q.type='bandpass';q.frequency.value=f;o.connect(q).connect(out)}else{o.type=type;o.frequency.value=f;o.frequency.exponentialRampToValueAtTime(end,n+d);o.connect(out)}
+out.gain.setValueAtTime(.0001,n);out.gain.linearRampToValueAtTime(g,n+.002);out.gain.exponentialRampToValueAtTime(.0001,n+d);out.connect(ac.destination);o.start(n);o.stop(n+d)}
+$('audio').onclick=()=>{enabled=!enabled;if(enabled)init();else try{navigator.audioSession.type='auto'}catch{};$('audio').textContent=enabled?'关闭声音':'开启声音';$('audio').classList.toggle('active',enabled);sound(770,1150,.13,.075);sound(990,645,.15,.07,'triangle',.08)}
+function layout(){W=arena.clientWidth;H=arena.clientHeight;S=Math.min(W*.49,H*.47);home=H*.57+S*.13;pet.style.width=S+'px';fx.width=W*2;fx.height=H*2;ctx.setTransform(2,0,0,2,0,0);X=tx=W/2;Y=ty=home;shadow.style.top=home+S*.17+'px';grip.style.top=home-S*.065+'px';food.forEach(e=>e.style.top=home-S*.42-H*.068+'px')}
+function start(i){stamp++;R=i;phase='play';held=null;A=V=shock=feed=0;X=tx=W/2;Y=ty=home;pieces=[];slip.hidden=true;grip.hidden=false;hint.textContent='按住锤柄左右甩，砸碎两边的键帽';info.textContent='松手，锤锤开饭。';$('label').textContent=rounds[R][0];$('idx').textContent='0'+(i+1)+' / 03';talk(['学不完？喂给我。','开多少分身才够用？','这个也要装？'][R]);objs=food.map((e,j)=>{e.textContent=rounds[i][j+1];e.style.visibility='visible';anim(e,[{translate:(j?100:-100)+'px 0'},{translate:'0 0'}],310);return {hp:2,cd:0}})}
+layout();start(0);window.addEventListener('resize',layout)
+function burst(x,y,j,p){for(let k=0;k<15;k++)pieces.push({x,y,vx:(j?-1:1)*(.14+Math.random()*.8)*W*p,vy:(rand()-.55)*H*.95,a:rand()*6,w:W*(.019+Math.random()*.052),c:[j?'#ff5610':'#151411','#d2ee00','#fffdf3','#aea398'][k%4],life:1})}
+function breakIt(j,p,x,y){let o=objs[j],el=food[j];if(!o.hp||t<o.cd)return;o.contact=true;side=j?1:-1;shock=p;V=-side*(2.1+p*3.8);lastHit=t;o.cd=t+.145
+o.hp-=p>.49?2:1;burst(x,y,j,p);navigator.vibrate?.(Math.round(p*25));sound(200,42,.22,.31*p);sound(2300,0,.15,.23*p,'dust');sound(550+R*315,255,.066,.09,'triangle')
+if(R===1)sound(1740,1700,.32,.035);if(R===2)for(let i=0;i<4;i++)sound(2100+i*410,2240+i*380,.21,.022,'sine',.02*i)
+anim(arena,[{translate:'0 0'},{translate:side*p*6+'px 3px'},{translate:-side*2+'px 0'},{translate:'0 0'}],144)
+if(o.hp>0){anim(el,[{scale:'1'},{scale:'.7',rotate:side*27+'deg'},{scale:'1'}],210);talk('再来一下！');return}
+el.style.visibility='hidden'
+for(let i=0;i<5;i++)pieces.push({x,y,vx:(j?-1:1)*W*(.12+Math.random()*.49),vy:-H*(.14+Math.random()*.75),a:rand()*5,w:W*.1,c:i%2?'#ff6924':'#fffdf7',life:2,word:['请','顶级','大师','万能','模板','开会','拉群','日报','周报','抄送','收藏','下载','安装','升级','过期'][R*5+i]})
+if(objs.every(a=>a.hp<=0)){talk('撒手！趁热吃。');hint.textContent='松开手指，看它能不能消化';grip.hidden=true}else{talk(j?'左边还有！':'右边还有！');hint.textContent='不松手，往另一边甩'}}
+function impact(){let ca=Math.cos(A),sa=Math.sin(A)
+for(let j=0;j<2;j++){let sign=j?1:-1;let dx=sign*S*.468,dy=-S*.419;let x=X+dx*ca-dy*sa,y=Y+dx*sa+dy*ca
+let edge=j?W*.79:W*.21,cy=home-S*.42
+if(sign*(x-edge)<-7)objs[j].contact=false; if(!objs[j].contact&&sign*(x-edge)>=-2&&Math.abs(y-cy)<H*.068+S*.185&&sign*(X-edge)<S*.18&&held){let speed=Math.abs(held.speed)/W+Math.abs(V)*.18;breakIt(j,clamp(.31+speed*.32,.32,1),edge,cy)}}}
+function down(id,x,y){if(held||phase!=='play')return;held={id,x,y,bx:X,by:Y,last:x,ts:performance.now(),speed:0,max:0};tx=X;ty=Y;grip.hidden=true;if(enabled)ac.resume();sound(430,180,.08,.04)}
+function drag(x,y){let h=held;if(!h)return;let now=performance.now(),dx=x-h.x,dy=y-h.y;h.speed=clamp((x-h.last)*1000/Math.max(9,now-h.ts),-W*6,W*6)
+h.max=Math.max(h.max,Math.hypot(dx,dy));h.last=x;h.ts=now;tx=clamp(h.bx+dx*.94,W*.265,W*.735);ty=clamp(h.by+dy*.82,S*.76,H-S*.22)
+if(Math.abs(h.speed)>2.8*W&&t>mood+.25){sound(600,0,.095,.035,'dust');mood=t}}
+function up(){if(!held)return;let h=held;held=null;tx=W/2;ty=home
+if(objs.every(o=>o.hp<=0)){phase='eat';feed=t;hint.textContent='';info.textContent='消化中…';talk(rounds[R][3]);for(let i=0;i<7;i++)sound(210+i*85,780+i*70,.13,.046,'triangle',.09+i*.089)}
+else if(h.max<8){V=3.5;blink=t+.23;talk(['别戳，抡我！','我才是锤子。','行，再摸两下。'][seen++%3]);sound(330,840,.16,.088);grip.hidden=false}else if(objs.some(o=>o.hp<=0)){hint.textContent=objs[0].hp<=0?'再握住锤柄，往右甩':'再握住锤柄，往左甩'}else if(t-lastHit>1.2){talk('瞄准两边，用我的脸。');grip.hidden=false}}
+function coords(e){let r=arena.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
+arena.onpointerdown=e=>{if(held||phase!=='play'||!e.isPrimary)return;e.preventDefault();arena.setPointerCapture(e.pointerId);down(e.pointerId,...coords(e))}
+arena.onpointermove=e=>{if(held?.id===e.pointerId)drag(...coords(e))}
+arena.onpointerup=e=>{if(held?.id!==e.pointerId)return;drag(...coords(e));for(let i=0;i<6;i++){X+=(tx-X)*.42;Y+=(ty-Y)*.42;impact()}up()}
+arena.onlostpointercapture=arena.onpointercancel=()=>up();arena.ondblclick=arena.oncontextmenu=e=>e.preventDefault()
+arena.addEventListener('touchend',e=>e.preventDefault(),{passive:false})
+window.onblur=up
+window.onkeydown=e=>{if(phase!=='play'||held||!['ArrowLeft','ArrowRight'].includes(e.key))return;down('key',W/2,home);drag(e.key==='ArrowLeft'?0:W,home);setTimeout(()=>{if(held?.id==='key')up()},245)}
+function finish(){phase='result';unlocked.add(R);$('total').textContent=unlocked.size;talk(rounds[R][4]);$('tag').textContent=rounds[R][0]+'    /    砸不碎的东西';$('keep').textContent=rounds[R][5];$('copy').textContent=rounds[R][6];$('go').textContent=R===2?'收下三件宝 →':'下一口 · '+rounds[R+1][0]+' →';slip.hidden=false;anim(slip,[{transform:'translateY(-65%) scale(.06)',opacity:0},{transform:'translateY(5%) scale(1.02)',opacity:1},{transform:'none'}],440);sound(360,1270,.16,.09)}
+$('again').onclick=()=>start(R);$('go').onclick=()=>R===2?share():start(R+1)
+function frame(ms){t=ms/1000;let dt=Math.min(.04,t-prev);prev=t
+let eating=phase==='eat',elapsed=t-feed
+if(eating&&elapsed>1.5)finish()
+let accel=held?46:14
+for(let n=0;n<5;n++){let h=dt/5;let diff=tx-X;X+=diff*(1-Math.exp(-h*accel));Y+=(ty-Y)*(1-Math.exp(-h*accel))
+V+=h*(-165*A-15*V-diff/W*285+(held?(X/W-.5)*98:0));A=clamp(A+V*h,-1.12,1.12)
+if(held)impact()}
+shock*=Math.exp(-12*dt)
+let rest=!held&&phase==='play',breathe=rest?Math.sin(t*2.9):0
+let gulp=eating?Math.sin(elapsed*26)*.5+.5:0
+let height=phase==='result'?H*.383:home
+if(!held)ty=height
+let lift=Y+breathe*3,scale=phase==="result"?Math.min(1,H/S*.39):1+gulp*.085+(rest?.048:0),ang=A+breathe*.032+shock*.14*side
+let ax=S*.5,ay=S*.725
+$('face').style.rotate=(held?0:7)+'deg'
+pet.style.transform='translate('+(X-ax)+'px,'+(lift-ay)+'px) rotate('+ang+'rad) scale('+(scale-shock*.13)+','+(scale+shock*.09)+')'
+arm.style.rotate=clamp(-V*3,-30,30)+Math.sin(t*4)*4+'deg';leg.style.rotate=clamp(V*4,-35,35)+'deg';jaw.style.scale=(1+gulp*.31)+' '+(eating?1.55+gulp*.48:1-shock*.66)
+eyes.style.scale='1 '+(t<blink||t%4.1<.098?.11:eating?.35:1-shock*.74)
+pupils.setAttribute('transform','translate('+clamp((tx-X)*.42+A*21,-16,16)+' '+(held?1:6)+')')
+shadow.style.translate=(X-W/2)*.63+'px 0';shadow.style.opacity=phase==='result'?'0':.68+Math.min(.3,(Y-home)/H)
+ctx.clearRect(0,0,W,H)
+for(let b of pieces){if(eating&&elapsed>.27){let speed=dt*(7+elapsed*4);b.x+=(X-b.x)*speed;b.y+=(Y-S*.31-b.y)*speed;b.w*=Math.exp(-dt*3);b.life-=dt*2.6}
+else{b.vy+=H*1.82*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;if(b.y>H*.94){b.y=H*.94;b.vy*=-.38;b.vx*=.8}if(b.x<8||b.x>W-8){b.x=clamp(b.x,8,W-8);b.vx*=-.72}if(!b.word)b.life-=dt*.87}
+b.a+=dt*b.vx*.04;ctx.save();ctx.translate(b.x,b.y);ctx.rotate(b.a);ctx.globalAlpha=clamp(b.life,0,1);ctx.fillStyle=b.c
+if(b.word){ctx.fillRect(-b.w*.6,-b.w*.35,b.w*1.2,b.w*.7);ctx.font='900 '+Math.max(1,b.w*.42)+'px sans-serif';ctx.textAlign='center';ctx.fillStyle='#171613';ctx.fillText(b.word,0,b.w*.16)}
+else{ctx.fillRect(-b.w*.5,-b.w*.24,b.w,b.w*.48)}ctx.restore()}
+pieces=pieces.filter(b=>b.life>0);requestAnimationFrame(frame)}
+requestAnimationFrame(frame)
+async function share(){if(!unlocked.size){talk('先砸开两边，再松手。');return}
+let canvas=document.createElement('canvas');canvas.width=900;canvas.height=1150;let c=canvas.getContext('2d');c.fillStyle='#f9f5ed';c.fillRect(0,0,900,1150);c.fillStyle='#171614'
+function txt(s,y,size){c.font='1000 '+size+'px sans-serif';c.fillText(s,52,y,790)}
+txt('学个锤子',156,131);txt('砸不碎的东西    /    学习减法',231,37)
+let im=new Image();let clone=pet.cloneNode(true);clone.removeAttribute('style');for(let g of clone.querySelectorAll('[style]'))g.removeAttribute('style');clone.setAttribute('width','680');clone.setAttribute('height','640');im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(clone));try{await im.decode();c.drawImage(im,200,245,500,470)}catch{}
+let i=0;for(let j of unlocked){let y=800+108*i++;c.fillStyle='#dcff00';c.fillRect(44,y-56,812,78);c.fillStyle='#181714';txt(rounds[j][0]+'   /   '+rounds[j][7],y,40)}card.src=canvas.toDataURL();sheet.showModal()}
+$('stash').onclick=share;$('save').onclick=()=>{let a=document.createElement('a');a.href=card.src;a.download='学个锤子.png';a.click()};$('back').onclick=()=>{sheet.close();if(R===2&&phase==='result')start(0)}
+</script></html>
